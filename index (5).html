@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENTREWEB E-HYPERMARKET — South Africa Youth Resale Connector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root,
+    [data-mode="dark"] {
+      --bg-canvas: #111113;
+      --bg-card: #18181B;
+      --bg-inset: #222226;
+      --bg-modal: #18181B;
+      --ink-primary: #F4F2ED;
+      --ink-muted: #A1A1AA;
+      --border-stone: #2E2E34;
+      --accent-steel: #5B82A6;
+      --accent-steel-hover: #6E95B8;
+      --accent-steel-tint: rgba(91, 130, 166, 0.14);
+      --header-glass: rgba(17, 17, 19, 0.92);
+    }
+
+    [data-mode="light"] {
+      --bg-canvas: #F4F2ED;
+      --bg-card: #FAF9F6;
+      --bg-inset: #EFECE6;
+      --bg-modal: #FFFFFF;
+      --ink-primary: #18181B;
+      --ink-muted: #57534E;
+      --border-stone: #D6D3CD;
+      --accent-steel: #334E68;
+      --accent-steel-hover: #243B53;
+      --accent-steel-tint: rgba(51, 78, 104, 0.08);
+      --header-glass: rgba(244, 242, 237, 0.92);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .font-display {
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    .paper-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .paper-card-interactive:hover {
+      border-color: var(--accent-steel);
+      transform: translateY(-2px);
+    }
+
+    .paper-inset {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--border-stone);
+      border-radius: 9px;
+    }
+
+    .modal-surface {
+      background-color: var(--bg-modal);
+      border: 1px solid var(--border-stone);
+      border-radius: 14px;
+    }
+
+    .btn-steel {
+      background-color: var(--accent-steel);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-steel);
+      border-radius: 9px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-steel:hover {
+      background-color: var(--accent-steel-hover);
+      border-color: var(--accent-steel-hover);
+    }
+
+    .btn-ink-outline {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-stone);
+      border-radius: 9px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-ink-outline:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .steel-text {
+      color: var(--accent-steel);
+    }
+
+    .steel-tint {
+      background-color: var(--accent-steel-tint);
+      color: var(--accent-steel);
+      border: 1px solid rgba(91, 130, 166, 0.28);
+    }
+
+    .stone-border {
+      border-color: var(--border-stone);
+    }
+
+    .muted-text {
+      color: var(--ink-muted);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 border-b stone-border backdrop-blur-md" style="background-color: var(--header-glass);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+
+      <div class="flex items-center gap-3.5">
+        <button type="button" onclick="resetAllFilters()" class="flex items-center gap-3.5 text-left focus:outline-none group">
+          <div class="w-11 h-11 rounded-[10px] paper-card flex items-center justify-center shrink-0 group-hover:border-[var(--accent-steel)] transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 5H27V9.5H10V13.75H21V18.25H10V22.5H27V27H5V5Z" style="fill: var(--ink-primary);" />
+              <rect x="21" y="13.75" width="6" height="4.5" style="fill: var(--accent-steel);" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span class="font-display font-extrabold text-2xl sm:text-[26px] tracking-tight leading-none">ENTREWEB</span>
+              <span class="font-display font-extrabold text-lg sm:text-[21px] tracking-tight leading-none steel-text">E-HYPERMARKET</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-1">
+              <p class="text-xs font-medium muted-text">South Africa Youth Resale · Direct to WhatsApp</p>
+              <span id="cloudSyncBadge" class="px-2 py-0.5 rounded-full paper-card text-[10px] font-bold muted-text">Connecting...</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 ml-auto">
+        <!-- Dark Ink / Light Paper Toggle -->
+        <div class="flex items-center gap-1 p-1 paper-card" role="group" aria-label="Surface Mode">
+          <button type="button" id="modeBtnDark" onclick="setSurfaceMode('dark')" class="px-2.5 py-1 rounded-[7px] text-xs font-bold btn-steel">
+            Dark
+          </button>
+          <button type="button" id="modeBtnLight" onclick="setSurfaceMode('light')" class="px-2.5 py-1 rounded-[7px] text-xs font-bold muted-text">
+            Paper
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="resetDemoData()"
+          class="btn-ink-outline px-3 py-2 text-xs font-bold muted-text hover:text-[var(--ink-primary)]"
+          title="Refresh live drops from cloud"
+        >
+          Sync
+        </button>
+
+        <div id="headerAuthArea"></div>
+
+        <button
+          type="button"
+          onclick="handlePostButtonClick()"
+          class="btn-steel px-4 py-2 font-display font-bold text-sm"
+        >
+          + Post Item
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-20">
+
+    <!-- COMPACT EDITORIAL HERO -->
+    <section class="paper-card p-6 sm:p-8 mb-7">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full steel-tint text-xs font-bold mb-3">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-steel);"></span>
+            <span>South Africa Youth Exchange · Nationwide</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.05]">
+            Flip &amp; cop across SA, <span class="steel-text">straight to WhatsApp.</span>
+          </h1>
+          <p class="text-sm sm:text-base muted-text mt-3 leading-relaxed max-w-xl">
+            Upload multiple photos &amp; angles in 30 seconds. Buyers message you directly on WhatsApp to arrange either an in-person mall meetup or nationwide courier delivery (PAXI, PostNet, Courier Guy).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            id="heroAuthBtn"
+            onclick="openAuthModal('signup')"
+            class="btn-ink-outline px-4 py-3 text-xs sm:text-sm font-bold"
+          >
+            Claim Your @Handle
+          </button>
+          <button
+            type="button"
+            onclick="handlePostButtonClick()"
+            class="btn-steel px-5 py-3 font-display font-bold text-sm"
+          >
+            + Post a Drop
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Step Flow Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t stone-border">
+        <div class="paper-inset px-4 py-3 flex items-center justify-between gap-2">
+          <span class="text-xs font-bold">01. Upload multi-angle shots</span>
+          <span class="text-[11px] muted-text">Up to 5 angles</span>
+        </div>
+        <div class="paper-inset px-4 py-3 flex items-center justify-between gap-2">
+          <span class="text-xs font-bold">02. Chat on WhatsApp</span>
+          <span class="text-[11px] muted-text">Zero platform fees</span>
+        </div>
+        <div class="paper-inset px-4 py-3 flex items-center justify-between gap-2">
+          <span class="text-xs font-bold">03. Meetup or Courier SA</span>
+          <span class="text-[11px] muted-text">PAXI · PostNet · Mall</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER & SEARCH TOOLBAR -->
+    <section class="mb-6 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Status Tabs -->
+        <div id="statusTabs" class="flex items-center gap-1 p-1 paper-card w-fit"></div>
+
+        <!-- Search + My Listings -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <input
+              type="text"
+              id="searchInput"
+              oninput="applyFilters()"
+              placeholder="Search iPhone, PAREL, Dunks, @handle..."
+              class="w-full paper-inset pl-9 pr-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:border-[var(--accent-steel)]"
+            />
+            <svg class="w-4 h-4 muted-text absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            id="myListingsBtn"
+            onclick="toggleMyListings()"
+            class="btn-ink-outline px-3.5 py-2 text-xs font-bold"
+          >
+            My Drops
+          </button>
+
+          <div id="handleFilterBox" class="hidden flex items-center gap-1.5">
+            <input
+              type="text"
+              id="handleFilterInput"
+              oninput="handleMyHandleInput(this.value)"
+              placeholder="Enter @handle..."
+              class="w-40 paper-inset px-3 py-2 text-xs font-bold focus:outline-none focus:border-[var(--accent-steel)]"
+            />
+            <button type="button" onclick="clearMyListings()" class="text-xs font-bold muted-text hover:text-[var(--ink-primary)] px-1.5">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Pills + Count -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+        <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+        <span id="resultsCountLabel" class="text-xs font-medium muted-text shrink-0">Showing 0 drops across South Africa</span>
+      </div>
+    </section>
+
+    <!-- PRODUCT GRID -->
+    <section>
+      <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <div id="emptyState" class="hidden paper-card p-12 text-center my-6">
+        <h2 class="font-display font-extrabold text-xl">No drops live yet</h2>
+        <p class="text-xs sm:text-sm muted-text mt-1.5 max-w-md mx-auto">Be the first in South Africa to upload an item with multiple angles—or reset your active search filters.</p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-4">
+          <button type="button" onclick="handlePostButtonClick()" class="btn-steel px-5 py-2.5 text-xs font-bold">
+            + Post the First Drop
+          </button>
+          <button type="button" onclick="resetAllFilters()" class="btn-ink-outline px-4 py-2.5 text-xs font-bold">
+            Show All Drops
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t stone-border py-7 px-4 sm:px-6" style="background-color: var(--bg-card);">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div>
+        <p class="font-display font-extrabold text-base">ENTREWEB <span class="steel-text">E-HYPERMARKET</span></p>
+        <p class="text-xs muted-text mt-0.5">South Africa Youth Resale · Meet in public safe-zones or arrange PAXI/PostNet courier on WhatsApp.</p>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-bold muted-text">
+        <span>Always verify item condition &amp; courier waybills on WhatsApp</span>
+        <button type="button" onclick="handlePostButtonClick()" class="steel-text hover:underline">+ Post Item</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULLSCREEN PHOTO LIGHTBOX MODAL -->
+  <div id="photoLightboxModal" class="fixed inset-0 z-50 hidden flex-col justify-between bg-black/95 p-3 sm:p-5 select-none">
+    <!-- Top Controls Bar -->
+    <div class="flex items-center justify-between gap-3 z-10">
+      <div class="min-w-0">
+        <p id="lightboxTitle" class="font-display font-extrabold text-sm sm:text-base text-[#F4F2ED] truncate"></p>
+        <p id="lightboxCounter" class="text-xs font-bold text-[#A1A1AA]">1 / 1</p>
+      </div>
+      <button
+        type="button"
+        onclick="closePhotoLightbox()"
+        class="w-10 h-10 rounded-[9px] bg-[#18181B] text-[#F4F2ED] border border-[#2E2E34] hover:border-[#5B82A6] flex items-center justify-center text-base font-bold shrink-0"
+        aria-label="Close fullscreen view"
+      >✕</button>
+    </div>
+
+    <!-- Unobstructed Fullscreen Image Stage -->
+    <div
+      id="lightboxStage"
+      onclick="if (event.target === this) closePhotoLightbox()"
+      class="relative flex-1 flex items-center justify-center my-2 overflow-hidden"
+    >
+      <button
+        type="button"
+        id="lightboxPrevBtn"
+        onclick="stepLightboxAngle(-1)"
+        class="absolute left-1 sm:left-4 z-10 w-10 h-10 rounded-full bg-[#18181B]/90 text-[#F4F2ED] border border-[#2E2E34] hover:border-[#5B82A6] flex items-center justify-center text-lg font-bold shadow-lg"
+        title="Previous angle"
+        aria-label="Previous angle"
+      >‹</button>
+
+      <img
+        id="lightboxImg"
+        src=""
+        alt="Fullscreen item view"
+        class="max-h-[82vh] max-w-full w-auto h-auto object-contain rounded-[8px]"
+      />
+
+      <button
+        type="button"
+        id="lightboxNextBtn"
+        onclick="stepLightboxAngle(1)"
+        class="absolute right-1 sm:right-4 z-10 w-10 h-10 rounded-full bg-[#18181B]/90 text-[#F4F2ED] border border-[#2E2E34] hover:border-[#5B82A6] flex items-center justify-center text-lg font-bold shadow-lg"
+        title="Next angle"
+        aria-label="Next angle"
+      >›</button>
+    </div>
+
+    <!-- Bottom Thumbnail Strip -->
+    <div class="flex flex-col items-center gap-2 z-10">
+      <div id="lightboxThumbs" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar max-w-full py-1"></div>
+      <p class="text-[11px] text-[#A1A1AA]">Pinch to zoom · Tap outside or press Esc to close</p>
+    </div>
+  </div>
+
+  <!-- POST ITEM MODAL -->
+  <div id="postModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4 overflow-y-auto">
+    <div class="modal-surface w-full max-w-xl my-auto overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b stone-border paper-inset rounded-none flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold steel-text">Zero Platform Fees · Nationwide SA</span>
+          <h2 class="font-display font-extrabold text-xl">Post a New Drop</h2>
+        </div>
+        <button type="button" onclick="closePostModal()" class="w-9 h-9 btn-ink-outline flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <form id="postForm" onsubmit="handleCreateListing(event)" class="p-6 space-y-4 max-h-[84vh] overflow-y-auto">
+        <!-- Autofill Account Status Banner -->
+        <div id="autofillStatusBanner" class="paper-inset px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2"></div>
+
+        <div>
+          <label class="block text-xs font-bold mb-2">Photos &amp; Angles (Up to 5 shots: Front, Back, Side, Tag/Detail)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+            <div class="sm:col-span-5 space-y-2">
+              <div class="aspect-[4/3] paper-inset overflow-hidden flex items-center justify-center relative">
+                <img id="postPreviewImg" src="" alt="Item Preview" class="w-full h-full object-contain" />
+                <span id="postPhotoCounter" class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md paper-card text-[11px] font-bold">1 / 1</span>
+              </div>
+              <div id="postAnglesStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+            </div>
+            <div class="sm:col-span-7 space-y-2.5">
+              <label class="btn-steel py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <span>+ Add Photos / Angles (Max 5)</span>
+                <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event)" class="hidden" />
+              </label>
+              <p class="text-[11px] muted-text leading-relaxed">
+                Select multiple angles at once or add them one by one (e.g. front, back, battery/IMEI screen, sole, or tag).
+              </p>
+              <div>
+                <p class="text-[11px] font-medium muted-text mb-1.5">Or pick a quick vector icon:</p>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" onclick="selectSvgPreset('phone')" class="btn-ink-outline px-2.5 py-1.5 text-xs font-bold">Phone</button>
+                  <button type="button" onclick="selectSvgPreset('tee')" class="btn-ink-outline px-2.5 py-1.5 text-xs font-bold">Tee</button>
+                  <button type="button" onclick="selectSvgPreset('sneaker')" class="btn-ink-outline px-2.5 py-1.5 text-xs font-bold">Sneaker</button>
+                  <button type="button" onclick="selectSvgPreset('console')" class="btn-ink-outline px-2.5 py-1.5 text-xs font-bold">Console</button>
+                  <button type="button" onclick="selectSvgPreset('audio')" class="btn-ink-outline px-2.5 py-1.5 text-xs font-bold">Audio</button>
+                  <button type="button" onclick="selectSvgPreset('watch')" class="btn-ink-outline px-2.5 py-1.5 text-xs font-bold">Watch</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">Item Title *</label>
+            <input type="text" id="postTitle" required placeholder="e.g. iPhone SE (2020) 64GB" class="w-full paper-inset px-3.5 py-2.5 text-base font-medium focus:outline-none focus:border-[var(--accent-steel)]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Price (ZAR) *</label>
+            <input type="number" id="postPrice" required min="10" step="10" placeholder="2650" class="w-full paper-inset px-3.5 py-2.5 font-display font-bold text-base focus:outline-none focus:border-[var(--accent-steel)]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1.5">Deal Tag</label>
+          <div id="dealTagPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Category *</label>
+            <select id="postCategory" class="w-full paper-inset px-3 py-2.5 text-base font-bold focus:outline-none">
+              <option value="Phones">Phones</option>
+              <option value="Drip">Drip</option>
+              <option value="Kicks">Kicks</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Audio">Audio</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Condition / Specs *</label>
+            <input type="text" id="postCondition" required placeholder="e.g. Good · 86% Battery" class="w-full paper-inset px-3.5 py-2.5 text-base font-bold focus:outline-none focus:border-[var(--accent-steel)]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">City / Area *</label>
+            <input type="text" id="postLocation" required value="South Africa" placeholder="e.g. Johannesburg (PAXI/Courier OK)" class="w-full paper-inset px-3.5 py-2.5 text-base font-medium focus:outline-none focus:border-[var(--accent-steel)]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Your Name *</label>
+            <input type="text" id="postSellerName" required placeholder="e.g. Thabo M." class="w-full paper-inset px-3.5 py-2.5 text-base font-bold focus:outline-none focus:border-[var(--accent-steel)]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Your @Handle *</label>
+            <input type="text" id="postSellerHandle" required placeholder="@thabo_sa" class="w-full paper-inset px-3.5 py-2.5 text-base font-bold focus:outline-none focus:border-[var(--accent-steel)]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">WhatsApp Number *</label>
+            <input type="tel" id="postWhatsapp" required placeholder="072 418 9032" class="w-full paper-inset px-3.5 py-2.5 text-base font-bold focus:outline-none focus:border-[var(--accent-steel)]" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t stone-border">
+          <button type="button" onclick="closePostModal()" class="btn-ink-outline px-4 py-2.5 text-xs font-bold">Cancel</button>
+          <button type="submit" id="publishBtn" class="btn-steel px-6 py-2.5 font-display font-bold text-sm">Publish Drop</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOG IN / SIGN UP MODAL -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4 overflow-y-auto">
+    <div class="modal-surface w-full max-w-md my-auto overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b stone-border paper-inset rounded-none flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold steel-text">South Africa Youth Profile</span>
+          <h2 class="font-display font-extrabold text-xl">Log In or Claim @Handle</h2>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="w-9 h-9 btn-ink-outline flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-2 gap-1 p-1 paper-inset">
+          <button type="button" id="tabBtnSignUp" onclick="switchAuthTab('signup')" class="py-2 rounded-[6px] text-xs font-bold btn-steel">Sign Up</button>
+          <button type="button" id="tabBtnLogIn" onclick="switchAuthTab('login')" class="py-2 rounded-[6px] text-xs font-bold muted-text">Log In</button>
+        </div>
+
+        <form id="signUpForm" onsubmit="handleSignUp(event)" class="space-y-3.5">
+          <p class="text-xs muted-text leading-relaxed">
+            Set up your @handle and WhatsApp number once—every item you drop after this autofills automatically.
+          </p>
+          <div>
+            <label class="block text-xs font-bold mb-1">Your Name *</label>
+            <input type="text" id="regName" required placeholder="e.g. Thabo M." class="w-full paper-inset px-3.5 py-2.5 text-base font-bold focus:outline-none focus:border-[var(--accent-steel)]" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Choose @Handle *</label>
+              <input type="text" id="regHandle" required placeholder="@thabo_sa" class="w-full paper-inset px-3.5 py-2.5 text-base font-bold focus:outline-none focus:border-[var(--accent-steel)]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">WhatsApp Number *</label>
+              <input type="tel" id="regWhatsapp" required placeholder="072 418 9032" class="w-full paper-inset px-3.5 py-2.5 text-base font-bold focus:outline-none focus:border-[var(--accent-steel)]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">City / Area (Optional)</label>
+            <input type="text" id="regLocation" placeholder="e.g. Johannesburg, Pretoria, Polokwane, Durban" class="w-full paper-inset px-3.5 py-2.5 text-base font-medium focus:outline-none focus:border-[var(--accent-steel)]" />
+          </div>
+          <button type="submit" class="w-full btn-steel py-3 font-display font-bold text-sm">Claim @Handle &amp; Save</button>
+        </form>
+
+        <div id="logInPane" class="hidden space-y-4">
+          <div>
+            <p class="text-xs font-bold mb-2">1-Tap SA Youth Accounts:</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="quickLogin('@thabo_sa', 'Thabo M.', '072 418 9032', 'Johannesburg, SA')" class="paper-inset hover:border-[var(--accent-steel)] p-2.5 text-left transition-colors">
+                <p class="text-sm font-bold steel-text truncate">@thabo_sa</p>
+                <p class="text-xs font-bold truncate">Thabo M.</p>
+                <p class="text-[11px] muted-text truncate">072 418 9032</p>
+              </button>
+              <button type="button" onclick="quickLogin('@parel.apparel_', 'Parel Apparel', '083 360 0965', 'South Africa')" class="paper-inset hover:border-[var(--accent-steel)] p-2.5 text-left transition-colors">
+                <p class="text-sm font-bold steel-text truncate">@parel.apparel_</p>
+                <p class="text-xs font-bold truncate">Parel Apparel</p>
+                <p class="text-[11px] muted-text truncate">083 360 0965</p>
+              </button>
+              <button type="button" onclick="quickLogin('@lerato_k', 'Lerato K.', '079 554 2180', 'Pretoria, SA')" class="paper-inset hover:border-[var(--accent-steel)] p-2.5 text-left transition-colors">
+                <p class="text-sm font-bold steel-text truncate">@lerato_k</p>
+                <p class="text-xs font-bold truncate">Lerato K.</p>
+                <p class="text-[11px] muted-text truncate">079 554 2180</p>
+              </button>
+              <button type="button" onclick="quickLogin('@sipho_plays', 'Sipho N.', '061 882 4410', 'Polokwane, SA')" class="paper-inset hover:border-[var(--accent-steel)] p-2.5 text-left transition-colors">
+                <p class="text-sm font-bold steel-text truncate">@sipho_plays</p>
+                <p class="text-xs font-bold truncate">Sipho N.</p>
+                <p class="text-[11px] muted-text truncate">061 882 4410</p>
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="handleExistingLogin(event)" class="space-y-3 pt-3 border-t stone-border">
+            <div>
+              <label class="block text-xs font-bold mb-1">Sign In with Saved @Handle or WhatsApp Number *</label>
+              <input type="text" id="loginLookupInput" required placeholder="e.g. @thabo_sa or 083 360 0965" class="w-full paper-inset px-3.5 py-2.5 text-base font-bold focus:outline-none focus:border-[var(--accent-steel)]" />
+            </div>
+            <button type="submit" class="w-full btn-steel py-2.5 font-display font-bold text-sm">Log In</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden paper-card px-4 py-3 shadow-lg border-l-4" style="border-left-color: var(--accent-steel);">
+    <p id="toastText" class="text-xs font-bold"></p>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SUPABASE CONFIG & MINIMALIST LINE-ART SVG ILLUSTRATIONS
+    // =========================================================================
+    const SUPABASE_URL = 'https://cwerojgvmmapipfzpijg.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_eoeipXZFiXy3H9-R520TTQ_DazOLBVP';
+    const SUPABASE_LEGACY_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN3ZXJvamd2bW1hcGlwZnpwaWpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MjU5NjUsImV4cCI6MjExNDMwMTk2NX0.j21DgWnrZlv_RTNZ0Xt7TD3qjajN5vlbdZliU3LkuXA';
+    const SUPABASE_ENDPOINT = `${SUPABASE_URL}/rest/v1/listings`;
+    let activeKeyMode = 'publishable';
+
+    function getLineArtSvg(type) {
+      const svgs = {
+        phone: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="#EAE7E0"/>
+          <rect x="144" y="34" width="112" height="232" rx="20" fill="#FAF9F6" stroke="#18181B" stroke-width="2.5"/>
+          <rect x="154" y="56" width="92" height="178" rx="4" fill="#F4F2ED" stroke="#18181B" stroke-width="1.5"/>
+          <circle cx="200" cy="249" r="8" fill="none" stroke="#18181B" stroke-width="2"/>
+          <line x1="186" y1="45" x2="214" y2="45" stroke="#334E68" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="200" cy="144" r="18" fill="none" stroke="#334E68" stroke-width="2"/>
+        </svg>`,
+
+        tee: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="#EAE7E0"/>
+          <path d="M126 56 L168 44 L232 44 L274 56 L308 102 L274 126 L256 102 L256 254 L144 254 L144 102 L126 126 L92 102 Z" fill="#FAF9F6" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M174 44 Q200 66 226 44" fill="none" stroke="#18181B" stroke-width="2"/>
+          <text x="200" y="138" font-family="sans-serif" font-weight="800" font-size="20" text-anchor="middle" fill="#18181B" letter-spacing="3">PAREL</text>
+          <line x1="168" y1="150" x2="232" y2="150" stroke="#334E68" stroke-width="2"/>
+        </svg>`,
+
+        sneaker: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="#EAE7E0"/>
+          <path d="M74 192 L128 118 L178 124 L208 156 L316 170 Q338 178 334 206 L70 206 Z" fill="#FAF9F6" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M70 206 L334 206 L330 226 L72 226 Z" fill="#F4F2ED" stroke="#18181B" stroke-width="2.5"/>
+          <path d="M148 178 Q204 192 264 156" fill="none" stroke="#334E68" stroke-width="4" stroke-linecap="round"/>
+          <line x1="152" y1="136" x2="174" y2="144" stroke="#18181B" stroke-width="2"/>
+          <line x1="164" y1="148" x2="186" y2="156" stroke="#18181B" stroke-width="2"/>
+        </svg>`,
+
+        console: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="#EAE7E0"/>
+          <polygon points="84,94 316,94 298,148 66,148" fill="#FAF9F6" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
+          <line x1="75" y1="121" x2="307" y2="121" stroke="#334E68" stroke-width="3"/>
+          <rect x="124" y="172" width="152" height="58" rx="28" fill="#FAF9F6" stroke="#18181B" stroke-width="2.5"/>
+          <circle cx="158" cy="201" r="11" fill="none" stroke="#18181B" stroke-width="2"/>
+          <circle cx="242" cy="201" r="11" fill="none" stroke="#18181B" stroke-width="2"/>
+          <rect x="184" y="188" width="32" height="16" rx="3" fill="none" stroke="#334E68" stroke-width="2"/>
+        </svg>`,
+
+        audio: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="#EAE7E0"/>
+          <path d="M116 172 V146 A84 84 0 0 1 284 146 V172" fill="none" stroke="#18181B" stroke-width="4"/>
+          <rect x="96" y="156" width="34" height="68" rx="14" fill="#FAF9F6" stroke="#18181B" stroke-width="2.5"/>
+          <rect x="270" y="156" width="34" height="68" rx="14" fill="#FAF9F6" stroke="#18181B" stroke-width="2.5"/>
+          <line x1="113" y1="172" x2="113" y2="208" stroke="#334E68" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="287" y1="172" x2="287" y2="208" stroke="#334E68" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+
+        watch: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="#EAE7E0"/>
+          <rect x="174" y="30" width="52" height="240" rx="12" fill="#F4F2ED" stroke="#18181B" stroke-width="2.5"/>
+          <rect x="148" y="86" width="104" height="128" rx="24" fill="#FAF9F6" stroke="#18181B" stroke-width="2.5"/>
+          <circle cx="200" cy="150" r="32" fill="none" stroke="#334E68" stroke-width="2"/>
+          <path d="M200 132 V150 L214 158" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      };
+
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgs[type] || svgs.phone);
+    }
+
+    // =========================================================================
+    // 2. CONSTANTS, STARTER DROPS & STATE
+    // =========================================================================
+    const LISTINGS_KEY = 'entreweb_sa_listings_v1';
+    const COSIGNS_KEY = 'entreweb_sa_cosigns_v1';
+    const CURRENT_USER_KEY = 'entreweb_sa_current_user_v1';
+    const PROFILES_KEY = 'entreweb_sa_profiles_v1';
+    const SURFACE_MODE_KEY = 'entreweb_sa_surface_mode_v1';
+
+    const CATEGORIES = ['All', 'Phones', 'Drip', 'Kicks', 'Gaming', 'Audio', 'Other'];
+    const DEAL_TAGS = ['Negotiable', 'Nationwide Courier', 'Meetup or Courier', 'Open to Swaps', 'Student Deal', 'Urgent Flip'];
+
+    const DEFAULT_PROFILES = [
+      { handle: '@thabo_sa', name: 'Thabo M.', whatsapp: '072 418 9032', location: 'Johannesburg, SA' },
+      { handle: '@parel.apparel_', name: 'Parel Apparel', whatsapp: '083 360 0965', location: 'South Africa' },
+      { handle: '@lerato_k', name: 'Lerato K.', whatsapp: '079 554 2180', location: 'Pretoria, SA' },
+      { handle: '@sipho_plays', name: 'Sipho N.', whatsapp: '061 882 4410', location: 'Polokwane, SA' }
+    ];
+
+    const STARTER_LISTINGS = [];
+
+    let listings = [];
+    let cosignedIds = [];
+    let savedProfiles = [];
+    let currentUser = null;
+    let activeStatus = 'All';
+    let activeCategory = 'All';
+    let myListingsOnly = false;
+    let myHandleFilter = '';
+    let selectedDealTag = 'Negotiable';
+    let openPostAfterAuth = false;
+    let isSyncing = false;
+    let postImagesList = [];
+    let activePostPreviewIdx = 0;
+    let cardAngleIndex = {};
+    let lightboxState = { itemId: null, images: [], index: 0, title: '' };
+
+    // =========================================================================
+    // 3. SUPABASE LIVE DATABASE HELPERS
+    // =========================================================================
+    function sbHeaders(extra = {}, mode = activeKeyMode) {
+      if (mode === 'publishable') {
+        return {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          'Content-Type': 'application/json',
+          ...extra
+        };
+      }
+      return {
+        apikey: SUPABASE_LEGACY_KEY,
+        Authorization: `Bearer ${SUPABASE_LEGACY_KEY}`,
+        'Content-Type': 'application/json',
+        ...extra
+      };
+    }
+
+    function setCloudBadge(text, isError = false) {
+      const badge = document.getElementById('cloudSyncBadge');
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = isError
+        ? 'px-2 py-0.5 rounded-full paper-card text-[10px] font-bold text-red-400'
+        : 'px-2 py-0.5 rounded-full steel-tint text-[10px] font-bold';
+    }
+
+    function parseListingImages(rawImage) {
+      if (Array.isArray(rawImage) && rawImage.length > 0) return rawImage;
+      if (typeof rawImage === 'string' && rawImage.trim().startsWith('[')) {
+        try {
+          const parsed = JSON.parse(rawImage);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch (e) {}
+      }
+      return [rawImage || getLineArtSvg('phone')];
+    }
+
+    function serializeListingImages(imagesArr) {
+      const clean = Array.isArray(imagesArr) && imagesArr.length > 0 ? imagesArr : [getLineArtSvg('phone')];
+      return clean.length === 1 ? clean[0] : JSON.stringify(clean);
+    }
+
+    function mapRowFromDb(row) {
+      const imgs = parseListingImages(row.image);
+      return {
+        id: row.id,
+        title: row.title,
+        price: Number(row.price) || 0,
+        category: row.category || 'Other',
+        dealTag: row.deal_tag || 'Negotiable',
+        condition: row.condition || 'Good',
+        sellerName: row.seller_name || 'Seller',
+        sellerHandle: row.seller_handle || '@seller',
+        whatsapp: row.whatsapp || '',
+        location: row.location || 'South Africa',
+        status: row.status || 'Available',
+        cosigns: Number(row.cosigns) || 1,
+        image: imgs[0],
+        images: imgs,
+        createdAt: Number(row.created_at) || Date.now()
+      };
+    }
+
+    function mapItemToDb(item) {
+      const imgs = Array.isArray(item.images) && item.images.length > 0 ? item.images : [item.image || getLineArtSvg('phone')];
+      return {
+        id: item.id,
+        title: item.title,
+        price: Number(item.price) || 0,
+        category: item.category,
+        deal_tag: item.dealTag || 'Negotiable',
+        condition: item.condition,
+        seller_name: item.sellerName,
+        seller_handle: item.sellerHandle,
+        whatsapp: item.whatsapp,
+        location: item.location || 'South Africa',
+        status: item.status || 'Available',
+        cosigns: Number(item.cosigns) || 1,
+        image: serializeListingImages(imgs),
+        created_at: Number(item.createdAt) || Date.now()
+      };
+    }
+
+    async function fetchLiveListings(silent = false) {
+      if (isSyncing) return;
+      isSyncing = true;
+      try {
+        let res = await fetch(`${SUPABASE_ENDPOINT}?select=*&order=created_at.desc`, {
+          method: 'GET',
+          headers: sbHeaders({}, activeKeyMode)
+        });
+
+        if ((res.status === 401 || res.status === 403) && activeKeyMode === 'publishable') {
+          activeKeyMode = 'legacy';
+          res = await fetch(`${SUPABASE_ENDPOINT}?select=*&order=created_at.desc`, {
+            method: 'GET',
+            headers: sbHeaders({}, 'legacy')
+          });
+        }
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status} ${errText.slice(0, 45)}`);
+        }
+        const rows = await res.json();
+
+        if (Array.isArray(rows)) {
+          listings = rows.map(mapRowFromDb);
+          saveListingsLocal();
+          renderStatusTabs();
+          applyFilters();
+          setCloudBadge(`Live Cloud (${listings.length})`);
+        }
+      } catch (err) {
+        setCloudBadge(`Sync Err: ${err.message || 'Offline'}`, true);
+        if (!silent) console.warn('Supabase sync:', err);
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function insertListingToCloud(item) {
+      const res = await fetch(SUPABASE_ENDPOINT, {
+        method: 'POST',
+        headers: sbHeaders({ Prefer: 'return=representation' }),
+        body: JSON.stringify(mapItemToDb(item))
+      });
+      if (!res.ok) throw new Error(`Insert failed (${res.status})`);
+      const rows = await res.json();
+      return Array.isArray(rows) && rows[0] ? mapRowFromDb(rows[0]) : item;
+    }
+
+    async function patchListingInCloud(id, patchObj) {
+      try {
+        const res = await fetch(`${SUPABASE_ENDPOINT}?id=eq.${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: sbHeaders({ Prefer: 'return=minimal' }),
+          body: JSON.stringify(patchObj)
+        });
+        if (res.ok) setCloudBadge(`Live Cloud (${listings.length})`);
+      } catch (e) {
+        setCloudBadge('Offline / Sync Error', true);
+      }
+    }
+
+    async function deleteListingInCloud(id) {
+      try {
+        const res = await fetch(`${SUPABASE_ENDPOINT}?id=eq.${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: sbHeaders({ Prefer: 'return=minimal' })
+        });
+        if (res.ok) setCloudBadge(`Live Cloud (${listings.length})`);
+      } catch (e) {
+        setCloudBadge('Offline / Sync Error', true);
+      }
+    }
+
+    // =========================================================================
+    // 4. INITIALIZATION & SURFACE MODE
+    // =========================================================================
+    function initApp() {
+      try {
+        const savedMode = localStorage.getItem(SURFACE_MODE_KEY) || 'dark';
+        setSurfaceMode(savedMode, false);
+
+        const rawListings = localStorage.getItem(LISTINGS_KEY);
+        listings = rawListings ? JSON.parse(rawListings).map((item) => {
+          const imgs = parseListingImages(item.images || item.image);
+          return { ...item, image: imgs[0], images: imgs };
+        }) : [];
+
+        const rawProfiles = localStorage.getItem(PROFILES_KEY);
+        savedProfiles = rawProfiles ? JSON.parse(rawProfiles) : [...DEFAULT_PROFILES];
+
+        const rawUser = localStorage.getItem(CURRENT_USER_KEY);
+        currentUser = rawUser ? JSON.parse(rawUser) : null;
+      } catch (e) {
+        listings = [];
+        cosignedIds = [];
+        savedProfiles = [...DEFAULT_PROFILES];
+        currentUser = null;
+      }
+
+      renderAuthUI();
+      renderStatusTabs();
+      renderCategoryTabs();
+      applyFilters();
+
+      fetchLiveListings(false);
+      setInterval(() => fetchLiveListings(true), 12000);
+    }
+
+    function setSurfaceMode(mode, persist = true) {
+      const target = mode === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-mode', target);
+      if (persist) {
+        try { localStorage.setItem(SURFACE_MODE_KEY, target); } catch (e) {}
+      }
+
+      const darkBtn = document.getElementById('modeBtnDark');
+      const lightBtn = document.getElementById('modeBtnLight');
+      if (darkBtn && lightBtn) {
+        if (target === 'dark') {
+          darkBtn.classList.add('btn-steel');
+          darkBtn.classList.remove('muted-text');
+          lightBtn.classList.remove('btn-steel');
+          lightBtn.classList.add('muted-text');
+        } else {
+          lightBtn.classList.add('btn-steel');
+          lightBtn.classList.remove('muted-text');
+          darkBtn.classList.remove('btn-steel');
+          darkBtn.classList.add('muted-text');
+        }
+      }
+    }
+
+    function saveListingsLocal() {
+      try {
+        localStorage.setItem(LISTINGS_KEY, JSON.stringify(listings));
+      } catch (e) {}
+    }
+
+    async function resetDemoData() {
+      try {
+        localStorage.removeItem(LISTINGS_KEY);
+      } catch (e) {}
+      resetAllFilters();
+      showToast('Syncing live drops from cloud...');
+      await fetchLiveListings(false);
+    }
+
+    // =========================================================================
+    // 5. FORMATTING & WHATSAPP NORMALIZER
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatZAR(amount) {
+      return 'R' + Number(amount || 0).toLocaleString('en-ZA');
+    }
+
+    function timeAgo(ts) {
+      const diffMins = Math.max(1, Math.floor((Date.now() - ts) / 60000));
+      if (diffMins < 60) return `${diffMins}m ago`;
+      const hrs = Math.floor(diffMins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      return `${Math.floor(hrs / 24)}d ago`;
+    }
+
+    function normalizeHandle(raw) {
+      const cleaned = (raw || '').trim().replace(/\s+/g, '_').toLowerCase();
+      if (!cleaned) return '';
+      return cleaned.startsWith('@') ? cleaned : '@' + cleaned;
+    }
+
+    function formatWhatsappLink(rawPhone, title, price, handle) {
+      let digits = (rawPhone || '').replace(/\D/g, '');
+      if (digits.startsWith('0')) {
+        digits = '27' + digits.slice(1);
+      } else if (!digits.startsWith('27') && digits.length >= 9) {
+        digits = '27' + digits;
+      }
+      const message = `Hey ${handle}, I saw your "${title}" (${formatZAR(price)}) on ENTREWEB E-HYPERMARKET — is it still available, and can we arrange meetup or courier delivery?`;
+      return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+    }
+
+    // =========================================================================
+    // 6. LOG IN, SIGN UP & SELLER PROFILE AUTOFILL
+    // =========================================================================
+    function persistCurrentUser(profile) {
+      currentUser = profile;
+      try {
+        localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
+      } catch (e) {}
+
+      if (profile && profile.handle) {
+        const idx = savedProfiles.findIndex(
+          (p) => p.handle.toLowerCase() === profile.handle.toLowerCase()
+        );
+        if (idx >= 0) {
+          savedProfiles[idx] = { ...savedProfiles[idx], ...profile };
+        } else {
+          savedProfiles.unshift(profile);
+        }
+        try {
+          localStorage.setItem(PROFILES_KEY, JSON.stringify(savedProfiles));
+        } catch (e) {}
+      }
+
+      renderAuthUI();
+      applyFilters();
+    }
+
+    function renderAuthUI() {
+      const headerArea = document.getElementById('headerAuthArea');
+      const heroBtn = document.getElementById('heroAuthBtn');
+
+      if (!currentUser) {
+        headerArea.innerHTML = `
+          <button type="button" onclick="openAuthModal('login')" class="btn-ink-outline px-3.5 py-2 text-xs font-bold">
+            Log In / Sign Up
+          </button>
+        `;
+        if (heroBtn) {
+          heroBtn.textContent = 'Claim Your @Handle';
+          heroBtn.onclick = () => openAuthModal('signup');
+        }
+      } else {
+        headerArea.innerHTML = `
+          <div class="paper-card px-3 py-1.5 flex items-center gap-2.5">
+            <div class="leading-tight">
+              <p class="text-xs font-bold steel-text leading-none">${escapeHtml(currentUser.handle)}</p>
+              <p class="text-[11px] font-medium muted-text mt-0.5">${escapeHtml(currentUser.name)}</p>
+            </div>
+            <button type="button" onclick="logoutUser()" class="text-[11px] font-bold muted-text hover:text-[var(--ink-primary)] pl-1.5 border-l stone-border" title="Log Out">
+              Log Out
+            </button>
+          </div>
+        `;
+        if (heroBtn) {
+          heroBtn.textContent = `Signed in as ${currentUser.handle}`;
+          heroBtn.onclick = () => openAuthModal('login');
+        }
+      }
+    }
+
+    function openAuthModal(tab = 'signup') {
+      switchAuthTab(tab);
+      const modal = document.getElementById('authModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(tab) {
+      const signUpForm = document.getElementById('signUpForm');
+      const logInPane = document.getElementById('logInPane');
+      const tabSignUp = document.getElementById('tabBtnSignUp');
+      const tabLogIn = document.getElementById('tabBtnLogIn');
+
+      if (tab === 'signup') {
+        signUpForm.classList.remove('hidden');
+        logInPane.classList.add('hidden');
+        tabSignUp.classList.add('btn-steel');
+        tabSignUp.classList.remove('muted-text');
+        tabLogIn.classList.remove('btn-steel');
+        tabLogIn.classList.add('muted-text');
+      } else {
+        logInPane.classList.remove('hidden');
+        signUpForm.classList.add('hidden');
+        tabLogIn.classList.add('btn-steel');
+        tabLogIn.classList.remove('muted-text');
+        tabSignUp.classList.remove('btn-steel');
+        tabSignUp.classList.add('muted-text');
+      }
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const handle = normalizeHandle(document.getElementById('regHandle').value);
+      const whatsapp = document.getElementById('regWhatsapp').value.trim();
+      const location = document.getElementById('regLocation').value.trim() || 'South Africa';
+
+      if (!name || !handle || !whatsapp) return;
+
+      persistCurrentUser({ name, handle, whatsapp, location });
+      closeAuthModal();
+      showToast(`Signed in as ${handle} — your details will autofill when posting!`);
+
+      if (openPostAfterAuth) {
+        openPostAfterAuth = false;
+        openPostModal();
+      }
+    }
+
+    function quickLogin(handle, name, whatsapp, location) {
+      persistCurrentUser({ handle, name, whatsapp, location });
+      closeAuthModal();
+      showToast(`Signed in as ${handle}`);
+
+      if (openPostAfterAuth) {
+        openPostAfterAuth = false;
+        openPostModal();
+      }
+    }
+
+    function handleExistingLogin(e) {
+      e.preventDefault();
+      const query = document.getElementById('loginLookupInput').value.trim();
+      if (!query) return;
+
+      const normalizedQueryHandle = normalizeHandle(query);
+      const queryDigits = query.replace(/\D/g, '');
+
+      const matchedProfile = savedProfiles.find((p) => {
+        const pDigits = (p.whatsapp || '').replace(/\D/g, '');
+        return (
+          p.handle.toLowerCase() === normalizedQueryHandle.toLowerCase() ||
+          (queryDigits.length >= 9 && pDigits.endsWith(queryDigits.slice(-9)))
+        );
+      });
+
+      if (matchedProfile) {
+        persistCurrentUser(matchedProfile);
+        closeAuthModal();
+        showToast(`Welcome back, ${matchedProfile.handle}!`);
+        if (openPostAfterAuth) {
+          openPostAfterAuth = false;
+          openPostModal();
+        }
+        return;
+      }
+
+      const matchedListing = listings.find((item) => {
+        const iDigits = (item.whatsapp || '').replace(/\D/g, '');
+        return (
+          item.sellerHandle.toLowerCase() === normalizedQueryHandle.toLowerCase() ||
+          (queryDigits.length >= 9 && iDigits.endsWith(queryDigits.slice(-9)))
+        );
+      });
+
+      if (matchedListing) {
+        persistCurrentUser({
+          handle: matchedListing.sellerHandle,
+          name: matchedListing.sellerName,
+          whatsapp: matchedListing.whatsapp,
+          location: matchedListing.location || 'South Africa'
+        });
+        closeAuthModal();
+        showToast(`Welcome back, ${matchedListing.sellerHandle}!`);
+        if (openPostAfterAuth) {
+          openPostAfterAuth = false;
+          openPostModal();
+        }
+        return;
+      }
+
+      showToast('No saved account found for that handle/number — create one in Sign Up!');
+      switchAuthTab('signup');
+      if (query.startsWith('@') || /[a-zA-Z]/.test(query)) {
+        document.getElementById('regHandle').value = normalizedQueryHandle;
+      } else {
+        document.getElementById('regWhatsapp').value = query;
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      try {
+        localStorage.removeItem(CURRENT_USER_KEY);
+      } catch (e) {}
+      if (myListingsOnly) clearMyListings();
+      renderAuthUI();
+      applyFilters();
+      showToast('Signed out');
+    }
+
+    // =========================================================================
+    // 7. FILTER TABS & MY LISTINGS
+    // =========================================================================
+    function renderStatusTabs() {
+      const totalCount = listings.length;
+      const availCount = listings.filter((i) => i.status === 'Available').length;
+      const soldCount = listings.filter((i) => i.status === 'Sold').length;
+
+      const tabs = [
+        { key: 'All', label: 'All', count: totalCount },
+        { key: 'Available', label: 'Available', count: availCount },
+        { key: 'Sold', label: 'Sold', count: soldCount }
+      ];
+
+      document.getElementById('statusTabs').innerHTML = tabs.map((tab) => {
+        const active = activeStatus === tab.key;
+        return `
+          <button
+            type="button"
+            onclick="selectStatus('${tab.key}')"
+            class="px-3.5 py-1.5 rounded-[8px] text-xs font-bold transition-colors flex items-center gap-1.5 ${
+              active ? 'btn-steel' : 'muted-text hover:text-[var(--ink-primary)]'
+            }"
+          >
+            <span>${tab.label}</span>
+            <span class="opacity-80">(${tab.count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectStatus(status) {
+      activeStatus = status;
+      renderStatusTabs();
+      applyFilters();
+    }
+
+    function renderCategoryTabs() {
+      document.getElementById('categoryTabs').innerHTML = CATEGORIES.map((cat) => {
+        const active = activeCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+              active ? 'btn-steel' : 'paper-card muted-text hover:text-[var(--ink-primary)]'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      applyFilters();
+    }
+
+    function toggleMyListings() {
+      myListingsOnly = !myListingsOnly;
+      const btn = document.getElementById('myListingsBtn');
+      const box = document.getElementById('handleFilterBox');
+      const input = document.getElementById('handleFilterInput');
+
+      if (myListingsOnly) {
+        btn.classList.add('btn-steel');
+        btn.classList.remove('btn-ink-outline');
+        box.classList.remove('hidden');
+
+        if (currentUser && currentUser.handle) {
+          input.value = currentUser.handle;
+          myHandleFilter = currentUser.handle.toLowerCase();
+        }
+        input.focus();
+      } else {
+        clearMyListings();
+        return;
+      }
+      applyFilters();
+    }
+
+    function handleMyHandleInput(val) {
+      myHandleFilter = val.trim().toLowerCase();
+      applyFilters();
+    }
+
+    function clearMyListings() {
+      myListingsOnly = false;
+      myHandleFilter = '';
+      const btn = document.getElementById('myListingsBtn');
+      const box = document.getElementById('handleFilterBox');
+      const input = document.getElementById('handleFilterInput');
+      btn.classList.remove('btn-steel');
+      btn.classList.add('btn-ink-outline');
+      box.classList.add('hidden');
+      input.value = '';
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      activeStatus = 'All';
+      activeCategory = 'All';
+      document.getElementById('searchInput').value = '';
+      clearMyListings();
+      renderStatusTabs();
+      renderCategoryTabs();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      const filtered = listings
+        .filter((item) => {
+          if (activeStatus !== 'All' && item.status !== activeStatus) return false;
+          if (activeCategory !== 'All' && item.category !== activeCategory) return false;
+
+          if (myListingsOnly && myHandleFilter) {
+            const cleanFilter = myHandleFilter.replace(/^@/, '');
+            const cleanHandle = item.sellerHandle.toLowerCase().replace(/^@/, '');
+            if (!cleanHandle.includes(cleanFilter)) return false;
+          }
+
+          if (q) {
+            const hay = `${item.title} ${item.category} ${item.dealTag || ''} ${item.condition} ${item.sellerName} ${item.sellerHandle} ${item.location}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => b.createdAt - a.createdAt);
+
+      renderListingsGrid(filtered);
+    }
+
+    // =========================================================================
+    // 8. PRODUCT GRID, FULLSCREEN LIGHTBOX & DIRECT WHATSAPP CARDS
+    // =========================================================================
+    function renderListingsGrid(items) {
+      const grid = document.getElementById('listingsGrid');
+      const empty = document.getElementById('emptyState');
+      const countLabel = document.getElementById('resultsCountLabel');
+
+      countLabel.textContent = `Showing ${items.length} ${items.length === 1 ? 'drop' : 'drops'} across South Africa`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      grid.innerHTML = items.map((item) => {
+        const isSold = item.status === 'Sold';
+        const isCosigned = cosignedIds.includes(item.id);
+        const isOwnPost = currentUser && item.sellerHandle.toLowerCase() === currentUser.handle.toLowerCase();
+        const waUrl = formatWhatsappLink(item.whatsapp, item.title, item.price, item.sellerHandle);
+        const safeId = escapeHtml(item.id);
+        const imgs = Array.isArray(item.images) && item.images.length > 0 ? item.images : [item.image];
+        const currentIdx = Math.min(cardAngleIndex[item.id] || 0, imgs.length - 1);
+        const activeImg = imgs[currentIdx] || getLineArtSvg('phone');
+        const hasMultiAngles = imgs.length > 1;
+
+        return `
+          <article class="paper-card paper-card-interactive overflow-hidden flex flex-col justify-between ${isSold ? 'opacity-80' : ''}">
+            <div>
+              <div class="relative aspect-[4/3] bg-[var(--bg-inset)] border-b stone-border overflow-hidden group">
+                <img
+                  id="cardImg-${safeId}"
+                  src="${activeImg}"
+                  alt="${escapeHtml(item.title)}"
+                  onclick="openPhotoLightbox('${safeId}')"
+                  onerror="this.src='${getLineArtSvg('phone')}'"
+                  class="w-full h-full object-contain cursor-zoom-in ${isSold ? 'grayscale opacity-65' : ''}"
+                />
+
+                ${hasMultiAngles ? `
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); stepCardAngle('${safeId}', -1)"
+                    class="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full paper-card flex items-center justify-center text-xs font-bold shadow-md hover:border-[var(--accent-steel)]"
+                    title="Previous angle"
+                  >‹</button>
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); stepCardAngle('${safeId}', 1)"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full paper-card flex items-center justify-center text-xs font-bold shadow-md hover:border-[var(--accent-steel)]"
+                    title="Next angle"
+                  >›</button>
+                  <span id="cardAngleCount-${safeId}" class="absolute top-3 right-3 px-2 py-0.5 rounded-[7px] paper-card text-[11px] font-bold pointer-events-none">
+                    ${currentIdx + 1}/${imgs.length} angles
+                  </span>
+                ` : ''}
+
+                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 pointer-events-none">
+                  <span class="px-2.5 py-1 rounded-[7px] text-xs font-bold ${
+                    isSold ? 'bg-[#18181B] text-[#FAF9F6] border border-[#3F3F46]' : 'btn-steel'
+                  }">
+                    ${isSold ? 'Sold' : 'Available'}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-[7px] paper-card text-xs font-bold">
+                    ${escapeHtml(item.category)}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openPhotoLightbox('${safeId}')"
+                  class="absolute bottom-3 left-3 px-2 py-0.5 rounded-[7px] paper-card/90 text-[10px] font-bold muted-text hover:text-[var(--ink-primary)] hover:border-[var(--accent-steel)] transition-colors"
+                  title="Open fullscreen to inspect details"
+                >
+                  Tap to zoom
+                </button>
+
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); toggleCosign('${safeId}')"
+                  class="absolute bottom-3 right-3 px-2.5 py-1 rounded-[7px] text-xs font-bold transition-colors ${
+                    isCosigned ? 'btn-steel' : 'paper-card hover:border-[var(--accent-steel)]'
+                  }"
+                  title="Vouch for this drop"
+                >
+                  +1 Vouch · ${item.cosigns || 0}
+                </button>
+              </div>
+
+              ${hasMultiAngles ? `
+                <div class="px-3 pt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  ${imgs.map((thumbSrc, tIdx) => `
+                    <button
+                      type="button"
+                      onclick="setCardAngle('${safeId}', ${tIdx})"
+                      class="w-11 h-9 rounded-[6px] overflow-hidden border-2 shrink-0 bg-[var(--bg-inset)] transition-all ${
+                        tIdx === currentIdx ? 'border-[var(--accent-steel)] opacity-100' : 'border-transparent opacity-60 hover:opacity-100'
+                      }"
+                      title="Angle ${tIdx + 1}"
+                    >
+                      <img src="${thumbSrc}" alt="Angle ${tIdx + 1}" class="w-full h-full object-contain" />
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <div class="p-4">
+                <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b stone-border">
+                  <div class="min-w-0">
+                    <p class="text-[16px] font-bold steel-text leading-tight truncate">${escapeHtml(item.sellerHandle)}</p>
+                    <p class="text-xs font-medium muted-text truncate">${escapeHtml(item.sellerName)} · ${escapeHtml(item.location)}</p>
+                  </div>
+                  <span class="text-[11px] font-medium muted-text shrink-0">${timeAgo(item.createdAt)}</span>
+                </div>
+
+                <h2 class="font-display font-extrabold text-lg leading-snug line-clamp-2">
+                  ${escapeHtml(item.title)}
+                </h2>
+                <p class="text-xs font-medium muted-text mt-1">
+                  ${escapeHtml(item.condition)}
+                </p>
+
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-display font-extrabold text-2xl tracking-tight">${formatZAR(item.price)}</span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${item.dealTag ? `
+                      <span class="px-2.5 py-1 rounded-[7px] paper-inset text-[11px] font-bold steel-text">
+                        ${escapeHtml(item.dealTag)}
+                      </span>
+                    ` : ''}
+                    ${isOwnPost ? `
+                      <span class="px-2.5 py-1 rounded-[7px] paper-inset text-[11px] font-bold">
+                        Your Drop
+                      </span>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-1 space-y-2">
+              ${isSold ? `
+                <div class="w-full py-2.5 px-4 paper-inset text-center text-xs font-bold muted-text">
+                  Marked Sold by ${escapeHtml(item.sellerHandle)}
+                </div>
+              ` : `
+                <a
+                  href="${waUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-steel w-full py-2.5 px-4 font-display font-bold text-sm flex items-center justify-center gap-2"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 2C6.508 2 2.023 6.485 2.023 12.008c0 1.765.461 3.488 1.337 5.007L2 22l5.126-1.344a9.963 9.963 0 004.905 1.284h.004c5.522 0 10.007-4.485 10.007-10.008A9.944 9.944 0 0019.11 4.93 9.936 9.936 0 0012.031 2zm5.828 14.316c-.246.692-1.428 1.324-1.976 1.406-.508.076-1.15.108-1.856-.116-.429-.136-.98-.318-1.686-.623-2.966-1.28-4.903-4.267-5.051-4.464-.148-.197-1.206-1.605-1.206-3.061 0-1.456.763-2.172 1.034-2.468.271-.296.591-.37.788-.37.197 0 .394.002.567.01.182.009.426-.069.666.508.246.592.838 2.048.912 2.196.074.148.123.32.025.518-.099.197-.148.32-.296.493-.148.172-.311.385-.444.518-.148.148-.302.308-.13.604.173.296.766 1.264 1.645 2.048 1.131 1.009 2.084 1.321 2.38 1.469.296.148.468.123.64-.074.173-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.725.813 2.021.961.296.148.493.222.567.345.074.123.074.714-.172 1.406z"/>
+                  </svg>
+                  <span>Chat on WhatsApp</span>
+                </a>
+              `}
+
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onclick="toggleItemStatus('${safeId}')"
+                  class="btn-ink-outline py-1.5 px-2.5 text-xs font-bold"
+                >
+                  ${isSold ? 'Relist Drop' : 'Mark as Sold'}
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteListing('${safeId}')"
+                  class="btn-ink-outline py-1.5 px-2.5 text-xs font-bold muted-text hover:text-[var(--ink-primary)]"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPhotoLightbox(id) {
+      const item = listings.find((entry) => entry.id === id);
+      if (!item) return;
+
+      const imgs = Array.isArray(item.images) && item.images.length > 0 ? item.images : [item.image || getLineArtSvg('phone')];
+      const startIdx = Math.min(cardAngleIndex[id] || 0, imgs.length - 1);
+
+      lightboxState = {
+        itemId: id,
+        images: imgs,
+        index: Math.max(0, startIdx),
+        title: `${item.title} · ${formatZAR(item.price)}`
+      };
+
+      renderLightboxView();
+      const modal = document.getElementById('photoLightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoLightbox() {
+      const modal = document.getElementById('photoLightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      lightboxState.itemId = null;
+    }
+
+    function setLightboxAngle(idx) {
+      const total = lightboxState.images.length;
+      if (!total) return;
+      lightboxState.index = ((idx % total) + total) % total;
+      if (lightboxState.itemId) {
+        cardAngleIndex[lightboxState.itemId] = lightboxState.index;
+      }
+      renderLightboxView();
+    }
+
+    function stepLightboxAngle(delta) {
+      setLightboxAngle(lightboxState.index + delta);
+    }
+
+    function renderLightboxView() {
+      const { images, index, title } = lightboxState;
+      const total = images.length;
+      const imgEl = document.getElementById('lightboxImg');
+      const titleEl = document.getElementById('lightboxTitle');
+      const counterEl = document.getElementById('lightboxCounter');
+      const prevBtn = document.getElementById('lightboxPrevBtn');
+      const nextBtn = document.getElementById('lightboxNextBtn');
+      const thumbsEl = document.getElementById('lightboxThumbs');
+
+      if (imgEl) imgEl.src = images[index] || getLineArtSvg('phone');
+      if (titleEl) titleEl.textContent = title;
+      if (counterEl) counterEl.textContent = `${index + 1} / ${total}`;
+
+      const hasMulti = total > 1;
+      if (prevBtn) prevBtn.classList.toggle('hidden', !hasMulti);
+      if (nextBtn) nextBtn.classList.toggle('hidden', !hasMulti);
+
+      if (thumbsEl) {
+        thumbsEl.innerHTML = hasMulti
+          ? images.map((src, tIdx) => `
+              <button
+                type="button"
+                onclick="setLightboxAngle(${tIdx})"
+                class="w-12 h-10 rounded-[6px] overflow-hidden border-2 shrink-0 bg-[#18181B] transition-all ${
+                  tIdx === index ? 'border-[#5B82A6] opacity-100' : 'border-transparent opacity-55 hover:opacity-100'
+                }"
+                title="Angle ${tIdx + 1}"
+              >
+                <img src="${src}" alt="Angle ${tIdx + 1}" class="w-full h-full object-contain" />
+              </button>
+            `).join('')
+          : '';
+      }
+    }
+
+    async function toggleCosign(id) {
+      const item = listings.find((entry) => entry.id === id);
+      if (!item) return;
+
+      const idx = cosignedIds.indexOf(id);
+      if (idx >= 0) {
+        cosignedIds.splice(idx, 1);
+        item.cosigns = Math.max(0, (item.cosigns || 1) - 1);
+      } else {
+        cosignedIds.push(id);
+        item.cosigns = (item.cosigns || 0) + 1;
+      }
+
+      saveListingsLocal();
+      try {
+        localStorage.setItem(COSIGNS_KEY, JSON.stringify(cosignedIds));
+      } catch (e) {}
+
+      applyFilters();
+      await patchListingInCloud(id, { cosigns: item.cosigns });
+    }
+
+    async function toggleItemStatus(id) {
+      const item = listings.find((entry) => entry.id === id);
+      if (!item) return;
+      item.status = item.status === 'Sold' ? 'Available' : 'Sold';
+      saveListingsLocal();
+      renderStatusTabs();
+      applyFilters();
+      showToast(item.status === 'Sold' ? `Marked "${item.title}" as Sold` : `Relisted "${item.title}"`);
+      await patchListingInCloud(id, { status: item.status });
+    }
+
+    async function deleteListing(id) {
+      const idx = listings.findIndex((entry) => entry.id === id);
+      if (idx === -1) return;
+      const removed = listings[idx];
+      listings.splice(idx, 1);
+      saveListingsLocal();
+      renderStatusTabs();
+      applyFilters();
+      showToast(`Removed "${removed.title}"`);
+      await deleteListingInCloud(id);
+    }
+
+    function setCardAngle(id, idx) {
+      const item = listings.find((entry) => entry.id === id);
+      if (!item) return;
+      const imgs = Array.isArray(item.images) && item.images.length > 0 ? item.images : [item.image];
+      const safeIdx = ((idx % imgs.length) + imgs.length) % imgs.length;
+      cardAngleIndex[id] = safeIdx;
+      applyFilters();
+    }
+
+    function stepCardAngle(id, delta) {
+      const current = cardAngleIndex[id] || 0;
+      setCardAngle(id, current + delta);
+    }
+
+    // =========================================================================
+    // 9. '+ POST ITEM' MODAL WITH MULTI-ANGLE PHOTO UPLOAD & AUTOFILL
+    // =========================================================================
+    // 9. '+ POST ITEM' MODAL WITH AUTOMATIC PROFILE AUTOFILL
+    // =========================================================================
+    function handlePostButtonClick() {
+      openPostModal();
+    }
+
+    function renderDealTagPills() {
+      const container = document.getElementById('dealTagPills');
+      if (!container) return;
+      container.innerHTML = DEAL_TAGS.map((tag) => {
+        const active = selectedDealTag === tag;
+        return `
+          <button
+            type="button"
+            onclick="selectDealTag('${tag}')"
+            class="px-3 py-1 rounded-full text-xs font-bold transition-colors ${
+              active ? 'btn-steel' : 'btn-ink-outline muted-text hover:text-[var(--ink-primary)]'
+            }"
+          >
+            ${tag}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDealTag(tag) {
+      selectedDealTag = tag;
+      renderDealTagPills();
+    }
+
+    function openPostModal() {
+      selectSvgPreset('phone');
+      selectedDealTag = 'Negotiable';
+      renderDealTagPills();
+
+      const banner = document.getElementById('autofillStatusBanner');
+      const nameInput = document.getElementById('postSellerName');
+      const handleInput = document.getElementById('postSellerHandle');
+      const waInput = document.getElementById('postWhatsapp');
+      const locInput = document.getElementById('postLocation');
+
+      if (currentUser) {
+        nameInput.value = currentUser.name || '';
+        handleInput.value = currentUser.handle || '';
+        waInput.value = currentUser.whatsapp || '';
+        locInput.value = currentUser.location || 'South Africa';
+
+        banner.innerHTML = `
+          <div class="text-xs">
+            <span class="font-bold steel-text">Signed in as ${escapeHtml(currentUser.handle)}</span>
+            <span class="muted-text"> — your name, handle &amp; WhatsApp autofilled.</span>
+          </div>
+          <button type="button" onclick="closePostModal(); openAuthModal('login');" class="text-xs font-bold steel-text hover:underline">
+            Switch Account
+          </button>
+        `;
+      } else {
+        nameInput.value = '';
+        handleInput.value = '';
+        waInput.value = '';
+        locInput.value = 'South Africa';
+
+        banner.innerHTML = `
+          <div class="text-xs">
+            <span class="font-bold">Posting as Guest</span>
+            <span class="muted-text"> — we'll save your details after this post so future items autofill.</span>
+          </div>
+          <button type="button" onclick="openPostAfterAuth = true; closePostModal(); openAuthModal('login');" class="text-xs font-bold steel-text hover:underline">
+            Log In First
+          </button>
+        `;
+      }
+
+      const modal = document.getElementById('postModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePostModal() {
+      const modal = document.getElementById('postModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderPostPreviewStrip() {
+      const previewImg = document.getElementById('postPreviewImg');
+      const counter = document.getElementById('postPhotoCounter');
+      const strip = document.getElementById('postAnglesStrip');
+      if (!previewImg || !strip) return;
+
+      if (postImagesList.length === 0) {
+        postImagesList = [{ src: getLineArtSvg('phone'), isPreset: true }];
+        activePostPreviewIdx = 0;
+      }
+
+      if (activePostPreviewIdx >= postImagesList.length) {
+        activePostPreviewIdx = postImagesList.length - 1;
+      }
+
+      previewImg.src = postImagesList[activePostPreviewIdx].src;
+      if (counter) {
+        counter.textContent = `${activePostPreviewIdx + 1} / ${postImagesList.length}`;
+      }
+
+      const angleLabels = ['Front', 'Back', 'Side', 'Detail', 'Extra'];
+      strip.innerHTML = postImagesList.map((entry, idx) => `
+        <div class="relative shrink-0">
+          <button
+            type="button"
+            onclick="selectPostPreviewIndex(${idx})"
+            class="w-12 h-10 rounded-[7px] overflow-hidden border-2 block bg-[var(--bg-inset)] ${
+              idx === activePostPreviewIdx ? 'border-[var(--accent-steel)]' : 'stone-border opacity-70 hover:opacity-100'
+            }"
+            title="${angleLabels[idx] || 'Angle ' + (idx + 1)}"
+          >
+            <img src="${entry.src}" alt="Angle ${idx + 1}" class="w-full h-full object-contain" />
+          </button>
+          ${postImagesList.length > 1 ? `
+            <button
+              type="button"
+              onclick="removePostAngle(${idx})"
+              class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#18181B] text-white border border-white/30 text-[9px] font-bold flex items-center justify-center"
+              title="Remove photo"
+            >✕</button>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function selectPostPreviewIndex(idx) {
+      activePostPreviewIdx = idx;
+      renderPostPreviewStrip();
+    }
+
+    function removePostAngle(idx) {
+      postImagesList.splice(idx, 1);
+      if (activePostPreviewIdx >= postImagesList.length) {
+        activePostPreviewIdx = Math.max(0, postImagesList.length - 1);
+      }
+      renderPostPreviewStrip();
+    }
+
+    function selectSvgPreset(type) {
+      postImagesList = [{ src: getLineArtSvg(type), isPreset: true }];
+      activePostPreviewIdx = 0;
+      renderPostPreviewStrip();
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            const maxDim = 1280;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.onerror = () => resolve(null);
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const hasOnlyPreset = postImagesList.length === 1 && postImagesList[0].isPreset;
+      if (hasOnlyPreset) {
+        postImagesList = [];
+      }
+
+      const remainingSlots = 5 - postImagesList.length;
+      if (remainingSlots <= 0) {
+        showToast('Maximum 5 angles reached — remove one to add another');
+        event.target.value = '';
+        return;
+      }
+
+      const toProcess = files.slice(0, remainingSlots);
+      for (const file of toProcess) {
+        const compressed = await compressImageFile(file);
+        if (compressed) {
+          postImagesList.push({ src: compressed, isPreset: false });
+        }
+      }
+
+      activePostPreviewIdx = postImagesList.length - 1;
+      renderPostPreviewStrip();
+
+      if (files.length > remainingSlots) {
+        showToast('Added up to the 5-photo limit');
+      }
+      event.target.value = '';
+    }
+
+    async function handleCreateListing(e) {
+      e.preventDefault();
+
+      const title = document.getElementById('postTitle').value.trim();
+      const price = parseInt(document.getElementById('postPrice').value, 10) || 100;
+      const category = document.getElementById('postCategory').value;
+      const condition = document.getElementById('postCondition').value.trim() || 'Good';
+      const location = document.getElementById('postLocation').value.trim() || 'South Africa';
+      const sellerName = document.getElementById('postSellerName').value.trim() || 'Seller';
+      const sellerHandle = normalizeHandle(document.getElementById('postSellerHandle').value);
+      const whatsapp = document.getElementById('postWhatsapp').value.trim();
+      const images = postImagesList.length > 0 ? postImagesList.map((p) => p.src) : [getLineArtSvg('phone')];
+      const image = images[0];
+
+      if (!title || !sellerHandle || !whatsapp) return;
+
+      persistCurrentUser({
+        name: sellerName,
+        handle: sellerHandle,
+        whatsapp,
+        location
+      });
+
+      const newItem = {
+        id: 'ew-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        title,
+        price,
+        category,
+        dealTag: selectedDealTag || 'Negotiable',
+        condition,
+        sellerName,
+        sellerHandle,
+        whatsapp,
+        location,
+        status: 'Available',
+        cosigns: 1,
+        image,
+        images,
+        createdAt: Date.now()
+      };
+
+      const pubBtn = document.getElementById('publishBtn');
+      if (pubBtn) {
+        pubBtn.disabled = true;
+        pubBtn.textContent = 'Publishing...';
+      }
+
+      try {
+        const savedItem = await insertListingToCloud(newItem);
+        listings.unshift(savedItem);
+        cosignedIds.push(savedItem.id);
+        saveListingsLocal();
+        try { localStorage.setItem(COSIGNS_KEY, JSON.stringify(cosignedIds)); } catch (err) {}
+        setCloudBadge(`Live Cloud (${listings.length})`);
+        showToast(`Published "${title}" live across South Africa!`);
+      } catch (err) {
+        listings.unshift(newItem);
+        cosignedIds.push(newItem.id);
+        saveListingsLocal();
+        setCloudBadge('Offline / Sync Error', true);
+        showToast(`Saved "${title}" locally (cloud sync retry pending)`);
+      } finally {
+        if (pubBtn) {
+          pubBtn.disabled = false;
+          pubBtn.textContent = 'Publish Drop';
+        }
+      }
+
+      activeStatus = 'All';
+      activeCategory = 'All';
+      renderStatusTabs();
+      renderCategoryTabs();
+      applyFilters();
+      closePostModal();
+      document.getElementById('postForm').reset();
+    }
+
+    // =========================================================================
+    // 10. TOAST, KEYBOARD & BACKDROP CLOSE
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3400);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const lightboxModal = document.getElementById('photoLightboxModal');
+      if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          closePhotoLightbox();
+          applyFilters();
+        } else if (e.key === 'ArrowLeft') {
+          stepLightboxAngle(-1);
+        } else if (e.key === 'ArrowRight') {
+          stepLightboxAngle(1);
+        }
+      }
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === document.getElementById('postModal')) closePostModal();
+      if (e.target === document.getElementById('authModal')) closeAuthModal();
+      if (e.target === document.getElementById('photoLightboxModal')) {
+        closePhotoLightbox();
+        applyFilters();
+      }
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
